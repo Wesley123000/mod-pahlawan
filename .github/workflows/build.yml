@@ -23,7 +23,9 @@ jobs:
           unzip -q gradle-4.4.1-bin.zip -d "$HOME/gradle"
 
       - name: Bangun mod
-        run: $HOME/gradle/gradle-4.4.1/bin/gradle setupCIWorkspace build --stacktrace
+        run: |
+          $HOME/gradle/gradle-4.4.1/bin/gradle setupCIWorkspace --stacktrace
+          $HOME/gradle/gradle-4.4.1/bin/gradle build --stacktrace
 
       - name: Unggah jar
         uses: actions/upload-artifact@v4
